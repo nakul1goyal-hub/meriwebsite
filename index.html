@@ -15,6 +15,18 @@
 <!-- BADLO: Google search mein website ke neeche dikhne wali line -->
 <meta name="description" content="Reels, ads and websites for restaurants, property dealers and shops in Patiala, Punjab.">
 
+<!-- ===================================================================
+     GOOGLE ANALYTICS: website par kitne log aaye, ye ginta hai.
+     ID badalni ho to dono jagah G-MK44G8C1K7 badlo.
+     =================================================================== -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MK44G8C1K7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", "G-MK44G8C1K7");
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -613,10 +625,10 @@
       <!-- BADLO: WhatsApp number -->
       <a class="btn" href="https://wa.me/919056166838">Message me on WhatsApp</a>
       <!-- BADLO: phone number (dono jagah) -->
-      <a class="btn btn-ghost" href="tel:+910000000000">Call +91 00000 00000</a>
+      <a class="btn btn-ghost" href="tel:+919056166838">Call +91 90561 66838</a>
     </div>
     <!-- BADLO: apna email (dono jagah) -->
-    <p class="contact-details">Email: <a href="mailto:you@example.com">you@example.com</a><br>Patiala, Punjab</p>
+    <p class="contact-details">Email: <a href="mailto:nakul1goyal@gmail.com">nakul1goyal@gmail.com</a><br>Patiala, Punjab</p>
   </div>
 </section>
 
@@ -883,6 +895,29 @@
   }
   requestAnimationFrame(frame);
 })();
+</script>
+
+<!-- ===================================================================
+     BUTTON CLICK GINTI: WhatsApp, Call aur Email button dabane par
+     Google Analytics mein alag-alag ginti hoti hai:
+     whatsapp_click, call_click, email_click
+     =================================================================== -->
+<script>
+  document.addEventListener("click", function (e) {
+    var link = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!link || typeof gtag !== "function") return;
+    var href = link.getAttribute("href") || "";
+    var name = "";
+    if (href.indexOf("https://wa.me/") === 0) name = "whatsapp_click";
+    else if (href.indexOf("tel:") === 0) name = "call_click";
+    else if (href.indexOf("mailto:") === 0) name = "email_click";
+    if (!name) return;
+    var area = link.closest("section, header, footer");
+    gtag("event", name, {
+      button_place: area ? (area.id || area.tagName.toLowerCase()) : "page",
+      button_text: (link.textContent || "").trim().slice(0, 40)
+    });
+  });
 </script>
 
 </body>
